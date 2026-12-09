@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leetcoach"
+version = "0.1.0"
+description = "Break down the NeetCode 150 into bite-sized drills."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Ramiz Hajj" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+# pytest is a runtime dependency because `leetcoach test` runs it.
+dependencies = ["pytest>=7.4"]
+
+[project.optional-dependencies]
+dev = ["ruff>=0.6", "mypy>=1.10", "pre-commit>=3.5"]
+
+[project.scripts]
+leetcoach = "leetcoach.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["leetcoach*"]
+
+[tool.setuptools.package-data]
+leetcoach = ["data/*.json", "py.typed"]
