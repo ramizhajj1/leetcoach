@@ -128,7 +128,7 @@ def cmd_stats(app: App, args: argparse.Namespace) -> int:
     progress = app.load()
     headers = ["Solved", "Started", "Total", "%"]
     total = overall(app.catalog, progress)
-    print(render_table(["Category", *headers], tally_rows([*by_category(app.catalog, progress)])))
+    print(render_table(["Category", *headers], tally_rows(by_category(app.catalog, progress))))
     print()
     print(render_table(["Difficulty", *headers], tally_rows(by_difficulty(app.catalog, progress))))
     due = sum(1 for _ in progress.due(app.today))
@@ -175,9 +175,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_done)
 
     sub.add_parser("due", help="list problems due for review").set_defaults(func=cmd_due)
-    sub.add_parser("stats", help="progress by category and difficulty").set_defaults(
-        func=cmd_stats
-    )
+    sub.add_parser("stats", help="progress by category and difficulty").set_defaults(func=cmd_stats)
     sub.add_parser("progress", help="regenerate PROGRESS.md").set_defaults(func=cmd_progress)
     return parser
 

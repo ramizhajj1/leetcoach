@@ -1,0 +1,33 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-toml
+      - id: check-added-large-files
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      # Uses the project's own environment so mypy sees pytest's types.
+      - id: mypy
+        name: mypy
+        entry: mypy
+        language: system
+        types: [python]
+        pass_filenames: false
+      # Belt and braces on top of .gitignore: CLAUDE.md is private.
+      - id: forbid-claude-md
+        name: CLAUDE.md must not be committed
+        entry: CLAUDE.md is private and must never be committed
+        language: fail
+        files: (^|/)CLAUDE\.md$
