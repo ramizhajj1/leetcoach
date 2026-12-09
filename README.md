@@ -65,9 +65,8 @@ drills and progress under version control.
 
    This creates `problems/01-arrays-hashing/contains-duplicate/` with:
    - `problem.md`: the title, a link to the original on LeetCode, and empty
-     Statement, Examples and Constraints sections. If you want a local copy,
-     paste the statement in yourself. Git ignores this file, so your copy is
-     never committed.
+     Statement, Examples and Constraints sections. If you want a copy to work
+     from, paste the statement in yourself.
    - `notes.md`: link, difficulty and empty sections for Pattern, Key insight,
      Mistakes and Complexity
    - `drills.py`: where the drills go
@@ -170,9 +169,10 @@ the template stays solution-free.
 ## A note on problem content
 
 This project doesn't include LeetCode's problem statements. Each problem links
-to the original on LeetCode, and drills are written in our own words. The
-`problem.md` files are there for your own reference copy and are listed in
-`.gitignore`, so pasted text stays on your machine. LeetCode and NeetCode
+to the original on LeetCode, and drills are written in our own words. Each
+`problem.md` starts empty, for your own reference copy. Statements are
+LeetCode's copyrighted text, so if your repo is public, consider leaving them
+out or making your repo private. LeetCode and NeetCode
 are the property of their respective owners; this project isn't affiliated with
 either.
 

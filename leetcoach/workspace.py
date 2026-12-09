@@ -44,9 +44,8 @@ PROBLEM_TEMPLATE = """\
 
 Original problem: {leetcode_url}
 
-Read the problem on LeetCode. If you want a local copy to work from, paste the
-statement, examples and constraints below. This file is ignored by git, so
-whatever you paste stays on your machine.
+Read the problem on LeetCode. If you want a copy to work from, paste the
+statement, examples and constraints below.
 
 ## Statement
 
