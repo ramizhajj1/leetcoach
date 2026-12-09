@@ -32,7 +32,17 @@ def test_start_scaffolds_problem_folder(run: Run, root: Path) -> None:
     result = run("start", "contains-duplicate")
     assert result.code == 0
     folder = root / PROBLEM_DIR
-    assert sorted(p.name for p in folder.iterdir()) == ["drills.py", "notes.md", "test_drills.py"]
+    assert sorted(p.name for p in folder.iterdir()) == [
+        "drills.py",
+        "notes.md",
+        "problem.md",
+        "test_drills.py",
+    ]
+    problem = (folder / "problem.md").read_text()
+    assert problem.startswith("# Contains Duplicate\n")
+    assert "Original problem: https://leetcode.com/problems/contains-duplicate/" in problem
+    for section in ("## Statement", "## Examples", "## Constraints"):
+        assert f"{section}\n" in problem
     notes = (folder / "notes.md").read_text()
     assert "https://leetcode.com/problems/contains-duplicate/" in notes
     assert "**Difficulty:** Easy" in notes

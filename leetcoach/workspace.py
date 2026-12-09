@@ -39,6 +39,22 @@ def find_root(start: Path) -> Path:
     return start
 
 
+PROBLEM_TEMPLATE = """\
+# {title}
+
+Original problem: {leetcode_url}
+
+Read the problem on LeetCode. If you want a local copy to work from, paste the
+statement, examples and constraints below. This file is ignored by git, so
+whatever you paste stays on your machine.
+
+## Statement
+
+## Examples
+
+## Constraints
+"""
+
 NOTES_TEMPLATE = """\
 # {id}. {title}
 
@@ -93,6 +109,7 @@ def scaffold(directory: Path, problem: Problem) -> list[Path]:
     }
     created: list[Path] = []
     for name, template in (
+        ("problem.md", PROBLEM_TEMPLATE),
         ("notes.md", NOTES_TEMPLATE),
         ("drills.py", DRILLS_TEMPLATE),
         ("test_drills.py", TEST_DRILLS_TEMPLATE),

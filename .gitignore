@@ -1,6 +1,9 @@
 # Private assistant instructions: never commit
 CLAUDE.md
 
+# Your local copies of LeetCode problem statements: never commit
+problems/**/problem.md
+
 # Python
 __pycache__/
 *.py[cod]
